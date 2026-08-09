@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Reading Bridges — Bunny First English</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game" class="game level-1" aria-label="Reading Bridges">
+    <img id="sceneImg" class="scene-state" src="assets/level1_bg_aligned_0.png" alt="" draggable="false" aria-hidden="true" />
+
+    <header class="hud">
+      <div class="hud-left">
+        <div class="wood-plaque title-plaque">Reading Bridges</div>
+        <button id="helpBtn" class="round-btn" type="button" aria-label="How to play">?</button>
+        <a class="round-btn home-btn" href="../../index.html#library" aria-label="Back to games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2v8.3a1.5 1.5 0 0 1-1.5 1.5h-5.2v-6.1H9.7V21H4.5A1.5 1.5 0 0 1 3 19.5z" fill="currentColor"/><path d="M1.8 11.8 12 3.6l10.2 8.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="level-card" aria-live="polite">
+        <div id="levelLine" class="level-line">Level 1 / 3</div>
+        <div class="level-progress"><span id="levelProgress">0 / 6</span></div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+
+      <div class="carrot-counter" aria-label="Carrots earned in Reading Bridges">
+        <img src="assets/reward-carrot.png" alt="" />
+        <span>×</span><strong id="carrotCount">0</strong>
+      </div>
+    </header>
+
+    <div id="bunnyWrap" class="bunny-wrap" aria-hidden="true">
+      <img id="bunnyImg" src="assets/bunny-bridge-builder-tight.png" alt="" draggable="false" />
+    </div>
+
+    <div id="piranhaZone" class="piranha-zone" aria-hidden="true">
+      <div class="fish-lane swim fish-swim-1"><img src="assets/piranha-swim-1.png" alt="" /></div>
+      <div class="fish-lane swim fish-swim-2"><img src="assets/piranha-swim-2.png" alt="" /></div>
+      <div class="fish-lane swim fish-swim-3"><img src="assets/piranha-swim-3.png" alt="" /></div>
+      <div class="fish-lane jump fish-jump-1"><img src="assets/piranha-jump-1.png" alt="" /></div>
+      <div class="fish-lane jump fish-jump-2"><img src="assets/piranha-jump-2.png" alt="" /></div>
+    </div>
+
+    <div id="hippoWrap" class="hippo-wrap idle hidden" aria-hidden="true">
+      <img id="hippoImg" src="assets/level2_hippo_idle.png" alt="" draggable="false" />
+    </div>
+
+    <div id="crocWrap" class="croc-wrap idle hidden" aria-hidden="true">
+      <img id="crocImg" src="assets/level3_croc_idle.png" alt="" draggable="false" />
+    </div>
+
+    <section class="answer-zone" aria-label="Listen and choose">
+      <button id="listenBtn" class="audio-orb" type="button" aria-label="Listen again">
+        <img src="assets/audio-button.png" alt="" draggable="false" />
+      </button>
+      <section id="answerTray" class="answer-tray" aria-label="Choose what you heard"></section>
+    </section>
+
+    <div id="feedback" class="feedback" aria-live="assertive"></div>
+    <div id="carrotPop" class="carrot-pop" aria-hidden="true">
+      <img src="assets/reward-carrot.png" alt="" /><span>+1</span>
+    </div>
+
+    <div id="hammerCursor" class="hammer-cursor" aria-hidden="true">
+      <img src="assets/hammer-cursor.png" alt="" draggable="false" />
+    </div>
+
+    <section id="helpModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card help-card">
+        <button class="close-btn" data-close="helpModal" type="button" aria-label="Close">×</button>
+        <h2>How to play</h2>
+        <p>Listen carefully.</p>
+        <p>Read the three choices and tap what you heard.</p>
+        <p class="small-note">Correct on your first try = 1 carrot.</p>
+        <button class="blue-btn" data-close="helpModal" type="button">GOT IT</button>
+      </div>
+    </section>
+
+    <section id="levelCompleteModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card transition-card">
+        <div class="mini-stars">★ ★ ★</div>
+        <h2 id="levelCompleteTitle">Level 1 complete!</h2>
+        <p id="levelCompleteText">The first bridge is ready.</p>
+        <div class="transition-scores">
+          <div class="score-pill"><img src="assets/reward-carrot.png" alt="" /><strong id="levelCarrots">0 / 6</strong><span>this level</span></div>
+          <div class="score-pill total"><img src="assets/reward-carrot.png" alt="" /><strong id="totalCarrotsTransition">0 / 18</strong><span>total</span></div>
+        </div>
+        <button id="nextLevelBtn" class="blue-btn" type="button">NEXT LEVEL</button>
+      </div>
+    </section>
+
+    <section id="successModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="reward-card">
+        <div class="page-reward-wrap">
+          <img class="page-reward" src="assets/page2_reading.jpg" alt="Page 2 — Reading" />
+        </div>
+        <div class="reward-summary">
+          <div class="mini-stars">★ ★ ★</div>
+          <h2>Reading Bridges complete!</h2>
+          <p class="found-line">PAGE 2 FOUND!</p>
+          <img id="trophyImg" class="trophy-img" src="assets/trophy-bronze.png" alt="Carrot trophy" />
+          <div id="trophyName" class="trophy-name">Bronze Carrot Trophy</div>
+          <div class="grand-score"><img src="assets/reward-carrot.png" alt="" /><strong id="grandCarrots">0 / 18</strong></div>
+          <p class="unlock-line">Game 3 unlocked!</p>
+          <div class="final-actions">
+            <button id="successGamesBtn" class="blue-btn" type="button">GAMES</button>
+            <button id="successPlayAgainBtn" class="blue-btn secondary-btn" type="button">PLAY AGAIN</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="retryModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card retry-card">
+        <h2>Almost there!</h2>
+        <p>You need at least <strong>9 carrots</strong> to find Page 2.</p>
+        <div class="grand-score"><img src="assets/reward-carrot.png" alt="" /><strong id="retryCarrots">0 / 18</strong></div>
+        <p class="small-note">Page 2 is still missing. Try Reading Bridges again.</p>
+        <button id="retryBtn" class="blue-btn" type="button">TRY AGAIN</button>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

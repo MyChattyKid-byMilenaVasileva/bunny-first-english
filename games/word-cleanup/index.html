@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Bunny First English — Word Clean-Up</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game" id="game" aria-label="Word Clean-Up game">
+    <div class="scene-wrap">
+      <img id="messyBg" class="scene-bg" src="assets/yard_messy.jpg" alt="" />
+      <img id="cleanBg" class="scene-bg clean-bg" src="assets/yard_clean.jpg" alt="" />
+    </div>
+
+    <header class="hud">
+      <div class="hud-left">
+        <div class="title-plaque">Word Clean-Up</div>
+        <button class="help-btn" id="helpBtn" type="button" aria-label="How to play">?</button>
+        <a class="help-btn home-btn" href="../../index.html#library" aria-label="Back to games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2v8.3a1.5 1.5 0 0 1-1.5 1.5h-5.2v-6.1H9.7V21H4.5A1.5 1.5 0 0 1 3 19.5z" fill="currentColor"/><path d="M1.8 11.8 12 3.6l10.2 8.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="location-card">
+        <div id="locationLine" class="location-line">Location 1 / 3</div>
+        <div class="location-progress"><span id="foundCount">0</span> / 5</div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+      <div class="carrot-counter"><img src="assets/carrot.png" alt=""><strong>× <span id="carrotCount">0</span></strong></div>
+    </header>
+
+    <section class="prompt-wrap" aria-live="polite">
+      <div class="word-plaque">
+        <img src="assets/word_plaque.png" alt="" />
+        <div id="targetWord" class="target-word"></div>
+      </div>
+    </section>
+
+    <section id="objectsLayer" class="objects-layer" aria-label="Find the matching object"></section>
+
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+    <div id="carrotPop" class="carrot-pop"><img src="assets/carrot.png" alt=""><strong>+1</strong></div>
+
+    <div id="broomCursor" class="broom-cursor" aria-hidden="true"><img src="assets/broom_cursor.png" alt=""></div>
+
+    <div id="helpModal" class="modal hidden">
+      <div class="modal-card">
+        <button id="closeHelp" class="close-btn" type="button" aria-label="Close">×</button>
+        <div class="mini-broom">✦</div>
+        <h2>How to play</h2>
+        <p>Read the word. Find the matching object and sweep it away.</p>
+        <p class="small-note">Find it on the first try to earn a carrot.</p>
+        <button id="startBtn" class="blue-btn" type="button">GOT IT</button>
+      </div>
+    </div>
+
+    <div id="completeModal" class="modal hidden">
+      <div class="modal-card complete-card">
+        <img id="page3Preview" class="page3-preview" src="assets/page3_words.jpg" alt="Page 3 — Words"><div class="sparkles">★ &nbsp; ★ &nbsp; ★</div>
+        <h2 id="completeTitle">Yard Clean!</h2>
+        <p id="completeMessage">You found all 5 words.</p>
+        <div id="finalTrophy" class="final-trophy"><img id="finalTrophyImg" src="assets/trophy-bronze.png" alt="Carrot trophy"><strong id="finalTrophyName">Bronze Carrot Trophy</strong></div>
+        <div class="final-score"><img src="assets/carrot.png" alt=""><strong><span id="finalCarrots">0</span> / <span id="finalMax">5</span></strong></div>
+        <button id="nextBtn" class="blue-btn" type="button">NEXT LOCATION</button>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

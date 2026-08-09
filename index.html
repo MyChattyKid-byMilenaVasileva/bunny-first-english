@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Bunny First English — The Lost Pages</title>
+<link rel="stylesheet" href="library.css">
+</head>
+<body>
+<section id="introScreen" class="intro-screen" aria-label="The Lost Pages intro">
+  <img src="assets/library/start-screen-wide.jpg" alt="Bunny First English — The Lost Pages. Three pages missing.">
+  <button id="introStart" class="intro-start-hit" aria-label="Start"></button>
+  <a class="intro-vk-hit" href="https://vk.com/chattybunny" target="_blank" rel="noopener" aria-label="VK chattybunny"></a>
+</section>
+
+<main id="libraryShell" class="library-shell hidden">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-small">BUNNY FIRST ENGLISH</span>
+      <strong>The Lost Pages</strong>
+    </div>
+    <div class="top-actions">
+      <a class="vk-btn" href="https://vk.com/chattybunny" target="_blank" rel="noopener">VK&nbsp; chattybunny</a>
+      <div class="pages-found"><span>Lost Pages</span><strong id="pageCount">0 / 3</strong></div>
+      <button id="settingsBtn" class="round-btn" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <section class="cards" aria-label="Games">
+    <article class="game-card" id="card1">
+      <div class="thumb"><img src="assets/library/cover-letter-garden-new.jpg" alt="Letter Garden"><span class="number">1</span></div>
+      <div class="card-body">
+        <div class="card-copy"><h2>Letter Garden</h2><p>Match big and small letters.</p><div id="achievement1" class="achievement hidden"><img id="trophy1" alt=""><span><b id="trophyLabel1"></b><small id="best1"></small></span></div></div>
+        <a class="play-btn" href="games/letter-garden/index.html">PLAY</a>
+      </div>
+    </article>
+
+    <article class="game-card locked" id="card2">
+      <div class="thumb"><img src="assets/library/cover-reading-bridges-new.jpg" alt="Reading Bridges"><span class="number">2</span><div class="lock-badge">🔒</div></div>
+      <div class="card-body">
+        <div class="card-copy"><h2>Reading Bridges</h2><p>Read to build the bridges.</p><div id="achievement2" class="achievement hidden"><img id="trophy2" alt=""><span><b id="trophyLabel2"></b><small id="best2"></small></span></div></div>
+        <a class="play-btn" href="games/reading-bridges/index.html">PLAY</a>
+      </div>
+    </article>
+
+    <article class="game-card locked" id="card3">
+      <div class="thumb"><img src="assets/library/cover-word-cleanup-new.jpg" alt="Word Clean-Up"><span class="number">3</span><div class="lock-badge">🔒</div></div>
+      <div class="card-body">
+        <div class="card-copy"><h2>Word Clean-Up</h2><p>Read, find and tidy the things.</p><div id="achievement3" class="achievement hidden"><img id="trophy3" alt=""><span><b id="trophyLabel3"></b><small id="best3"></small></span></div></div>
+        <a class="play-btn" href="games/word-cleanup/index.html">PLAY</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="page-strip" aria-label="Found book pages">
+    <div class="page-slot" id="page1Slot"><img src="games/letter-garden/assets/page1-letters.png" alt="Page 1"><span>PAGE 1</span></div>
+    <div class="page-slot" id="page2Slot"><img src="games/reading-bridges/assets/page2_reading.jpg" alt="Page 2"><span>PAGE 2</span></div>
+    <div class="page-slot" id="page3Slot"><img src="games/word-cleanup/assets/page3_words.jpg" alt="Page 3"><span>PAGE 3</span></div>
+  </section>
+
+  <aside id="settingsPanel" class="settings-panel hidden">
+    <button id="closeSettings" class="close">×</button>
+    <h3>Teacher Mode</h3>
+    <button id="unlockAll">Unlock All Games</button>
+    <button id="resetProgress" class="danger">Reset Progress</button>
+  </aside>
+
+  <section id="missionModal" class="mission-modal hidden" role="dialog" aria-modal="true">
+    <div class="mission-card">
+      <div class="mission-stars">★ ★ ★</div>
+      <img class="mission-bunny" src="games/reading-bridges/assets/bunny-happy-tight.png" alt="Happy Bunny">
+      <div class="mission-copy">
+        <div class="woohoo">WOOHOO!</div>
+        <h2>ALL 3 LOST PAGES FOUND!</h2>
+        <p>You completed the whole adventure.</p>
+        <div class="mission-pages">
+          <img src="games/letter-garden/assets/page1-letters.png" alt="Page 1">
+          <img src="games/reading-bridges/assets/page2_reading.jpg" alt="Page 2">
+          <img src="games/word-cleanup/assets/page3_words.jpg" alt="Page 3">
+        </div>
+        <button id="closeMission" class="mission-btn">MISSION COMPLETE!</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="library.js"></script>
+</body>
+</html>
