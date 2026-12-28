@@ -277,7 +277,8 @@
   $('againBtn').addEventListener('click', resetWholeGame);
   els.nextBtn.addEventListener('click',()=>{
     if(locationIndex<LOCATIONS.length-1) loadLocation(locationIndex+1,{keepCarrots:true});
-    else window.location.href='../../index.html';
+    else if (window.BunnyNavigation) window.BunnyNavigation.home();
+    else window.location.href='../../index.html#library';
   });
 
   const moveCursor=(clientX,clientY)=>{

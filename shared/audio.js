@@ -47,6 +47,14 @@
   document.addEventListener('keydown', start);
   window.addEventListener('pagehide', () => music.pause());
   window.addEventListener('pageshow', () => { if (!document.hidden) start(); });
+  window.addEventListener('storage', event => {
+    if (event.key === 'bfe_musicMuted') muted = event.newValue === 'true';
+    else if (event.key === 'bfe_musicVolume') {
+      const next = Number(event.newValue);
+      if (Number.isFinite(next)) level = Math.max(0, Math.min(100, next));
+    } else return;
+    apply(); start();
+  });
   window.BunnyMusic = {
     duck(on) { ducked = on; apply(); },
     suspend(on) { suspended = on; apply(); if (!on) start(); }

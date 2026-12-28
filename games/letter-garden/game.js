@@ -468,7 +468,8 @@
   });
   els.continueLevelBtn.addEventListener('click', continueLevel);
   els.gamesBtn.addEventListener('click', () => {
-    window.location.href = '../../index.html';
+    if (window.BunnyNavigation) window.BunnyNavigation.home();
+    else window.location.href = '../../index.html#library';
   });
   els.playAgainBtn.addEventListener('click', restart);
 

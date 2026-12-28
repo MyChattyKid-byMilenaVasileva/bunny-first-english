@@ -105,6 +105,30 @@
   $('closePageDetail').addEventListener('click', () => $('pageDetail').classList.add('hidden'));
   $('pageDetail').addEventListener('click', e => { if(e.target === $('pageDetail')) $('pageDetail').classList.add('hidden'); });
   document.addEventListener('keydown', e => { if(e.key==='Escape') $('pageDetail').classList.add('hidden'); });
+  const stage = $('gameStage'), frame = $('gameFrame');
+  let gameHistoryEntry = false;
+  function closeGame(){
+    if (stage.classList.contains('hidden')) return;
+    stage.classList.add('hidden'); frame.src = 'about:blank';
+    window.BunnyMusic?.suspend(false); refresh();
+  }
+  document.querySelectorAll('.game-card .play-btn').forEach(link => link.addEventListener('click', event => {
+    if (link.closest('.game-card').classList.contains('locked')) { event.preventDefault(); return; }
+    event.preventDefault();
+    const target = new URL(link.href, location.href); target.searchParams.set('v','fullscreen-1');
+    window.BunnyMusic?.suspend(true); frame.src = target.href; stage.classList.remove('hidden');
+    try { history.pushState({bfeGame:true}, '', '#playing'); gameHistoryEntry = true; }
+    catch (_) { gameHistoryEntry = false; }
+  }));
+  window.addEventListener('message', event => {
+    if (event.source !== frame.contentWindow || event.data?.type !== 'bfe-return-to-games') return;
+    if (event.origin !== location.origin && !(location.protocol === 'file:' && event.origin === 'null')) return;
+    closeGame();
+    if (gameHistoryEntry) { gameHistoryEntry = false; history.back(); }
+  });
+  window.addEventListener('popstate', event => {
+    if (!event.state?.bfeGame) { gameHistoryEntry = false; closeGame(); }
+  });
   $('closeSettings').onclick=()=>$('settingsPanel').classList.add('hidden');
   $('unlockAll').onclick=()=>{set('bfe_teacherUnlockAll','true');refresh();$('settingsPanel').classList.add('hidden')};
   $('resetProgress').onclick=()=>{

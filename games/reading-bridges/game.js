@@ -494,7 +494,10 @@
     startLevel(level + 1);
   };
   els.successPlayAgainBtn.onclick = resetGame;
-  if (els.successGamesBtn) els.successGamesBtn.onclick = () => window.location.href='../../index.html';
+  if (els.successGamesBtn) els.successGamesBtn.onclick = () => {
+    if (window.BunnyNavigation) window.BunnyNavigation.home();
+    else window.location.href = '../../index.html#library';
+  };
   els.retryBtn.onclick = resetGame;
 
   setupCursor();

@@ -50,7 +50,7 @@
     if (results.every(Boolean)) {
       if (gameStarted) { el.remove(); return; }
       const script = document.createElement('script');
-      script.src = 'game.js';
+      script.src = 'game.js?v=fullscreen-1';
       script.onload = () => { gameStarted = true; el.remove(); };
       script.onerror = () => { error.hidden = retry.hidden = false; };
       document.body.appendChild(script);
