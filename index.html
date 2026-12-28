@@ -5,19 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bunny First English — The Lost Pages</title>
 <link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="map.css">
 </head>
 <body>
+<section id="storyOverlay" class="story-overlay hidden" aria-label="Bunny's story">
+  <video id="storyVideo" playsinline preload="metadata" src="assets/video/intro.mp4"></video>
+  <button id="storyPlay" class="story-play" type="button" hidden>🔊 Sound on</button>
+  <button id="storySkip" class="story-skip" type="button">Skip ›</button>
+</section>
 <section id="introScreen" class="intro-screen" aria-label="The Lost Pages intro">
   <img src="assets/library/start-screen-wide.jpg" alt="Bunny First English — The Lost Pages. Three pages missing.">
   <button id="introStart" class="intro-start-hit" aria-label="Start"></button>
+  <button id="bookReplay" class="book-replay-hit" type="button" aria-label="Watch the story again"></button>
+  <button id="replayStory" class="replay-story" type="button">▶ Watch story</button>
+  <button class="intro-music" type="button" data-music-toggle aria-pressed="true">Music: On</button>
+  <span class="intro-credit">by Mila Vasilieva</span>
   <a class="intro-vk-hit" href="https://vk.com/chattybunny" target="_blank" rel="noopener" aria-label="VK chattybunny"></a>
 </section>
 
 <main id="libraryShell" class="library-shell hidden">
+  <img class="map-bunny" src="games/reading-bridges/assets/bunny-happy-tight.png" alt="" aria-hidden="true">
   <header class="topbar">
     <div class="brand">
       <span class="brand-small">BUNNY FIRST ENGLISH</span>
-      <strong>The Lost Pages</strong>
+      <strong>Choose a Game</strong>
     </div>
     <div class="top-actions">
       <a class="vk-btn" href="https://vk.com/chattybunny" target="_blank" rel="noopener">VK&nbsp; chattybunny</a>
@@ -28,7 +39,7 @@
 
   <section class="cards" aria-label="Games">
     <article class="game-card" id="card1">
-      <div class="thumb"><img src="assets/library/cover-letter-garden-new.jpg" alt="Letter Garden"><span class="number">1</span></div>
+      <div class="thumb"><img src="assets/library/cover-garden.png" alt="Letter Garden"><span class="number">1</span></div>
       <div class="card-body">
         <div class="card-copy"><h2>Letter Garden</h2><p>Match big and small letters.</p><div id="achievement1" class="achievement hidden"><img id="trophy1" alt=""><span><b id="trophyLabel1"></b><small id="best1"></small></span></div></div>
         <a class="play-btn" href="games/letter-garden/index.html">PLAY</a>
@@ -36,7 +47,7 @@
     </article>
 
     <article class="game-card locked" id="card2">
-      <div class="thumb"><img src="assets/library/cover-reading-bridges-new.jpg" alt="Reading Bridges"><span class="number">2</span><div class="lock-badge">🔒</div></div>
+      <div class="thumb"><img src="assets/library/cover-bridges.png" alt="Reading Bridges"><span class="number">2</span><div class="lock-badge">🔒</div></div>
       <div class="card-body">
         <div class="card-copy"><h2>Reading Bridges</h2><p>Read to build the bridges.</p><div id="achievement2" class="achievement hidden"><img id="trophy2" alt=""><span><b id="trophyLabel2"></b><small id="best2"></small></span></div></div>
         <a class="play-btn" href="games/reading-bridges/index.html">PLAY</a>
@@ -44,7 +55,7 @@
     </article>
 
     <article class="game-card locked" id="card3">
-      <div class="thumb"><img src="assets/library/cover-word-cleanup-new.jpg" alt="Word Clean-Up"><span class="number">3</span><div class="lock-badge">🔒</div></div>
+      <div class="thumb"><img src="assets/library/cover-cleanup.png" alt="Word Clean-Up"><span class="number">3</span><div class="lock-badge">🔒</div></div>
       <div class="card-body">
         <div class="card-copy"><h2>Word Clean-Up</h2><p>Read, find and tidy the things.</p><div id="achievement3" class="achievement hidden"><img id="trophy3" alt=""><span><b id="trophyLabel3"></b><small id="best3"></small></span></div></div>
         <a class="play-btn" href="games/word-cleanup/index.html">PLAY</a>
@@ -53,17 +64,29 @@
   </section>
 
   <section class="page-strip" aria-label="Found book pages">
-    <div class="page-slot" id="page1Slot"><img src="games/letter-garden/assets/page1-letters.png" alt="Page 1"><span>PAGE 1</span></div>
-    <div class="page-slot" id="page2Slot"><img src="games/reading-bridges/assets/page2_reading.jpg" alt="Page 2"><span>PAGE 2</span></div>
-    <div class="page-slot" id="page3Slot"><img src="games/word-cleanup/assets/page3_words.jpg" alt="Page 3"><span>PAGE 3</span></div>
+    <button class="page-slot" id="page1Slot" type="button" disabled><img src="games/letter-garden/assets/page1-letters.png" alt=""><span>PAGE 1</span></button>
+    <button class="page-slot" id="page2Slot" type="button" disabled><img src="games/reading-bridges/assets/page2_reading.jpg" alt=""><span>PAGE 2</span></button>
+    <button class="page-slot" id="page3Slot" type="button" disabled><img src="games/word-cleanup/assets/page3_words.jpg" alt=""><span>PAGE 3</span></button>
   </section>
 
   <aside id="settingsPanel" class="settings-panel hidden">
     <button id="closeSettings" class="close">×</button>
-    <h3>Teacher Mode</h3>
+    <h3>Settings</h3>
+    <button type="button" data-music-toggle aria-pressed="true">Music: On</button>
+    <label class="music-label">Music volume <input data-music-volume type="range" min="0" max="100" value="35" aria-label="Music volume"></label>
+    <h4>Teacher Mode</h4>
     <button id="unlockAll">Unlock All Games</button>
     <button id="resetProgress" class="danger">Reset Progress</button>
   </aside>
+  <small class="author-credit">by Mila Vasilieva</small>
+
+  <section id="pageDetail" class="page-detail hidden" role="dialog" aria-modal="true" aria-labelledby="pageDetailTitle">
+    <div class="page-detail-card">
+      <button id="closePageDetail" class="page-detail-close" type="button" aria-label="Close">×</button>
+      <img id="detailPageImage" class="detail-page-image" alt="Found page">
+      <div class="detail-copy"><div class="detail-stars">★ ★ ★</div><h2 id="pageDetailTitle">Page found!</h2><p id="detailGameName"></p><img id="detailTrophy" class="detail-trophy" alt="Carrot trophy"><strong id="detailTrophyName"></strong><p id="detailScore" class="detail-score"></p></div>
+    </div>
+  </section>
 
   <section id="missionModal" class="mission-modal hidden" role="dialog" aria-modal="true">
     <div class="mission-card">
@@ -82,7 +105,20 @@
       </div>
     </div>
   </section>
+  <section id="celebration" class="celebration hidden" aria-label="All pages found">
+    <video id="celebrationVideo" class="celebration-video" src="assets/video/celebration.mp4" muted playsinline preload="metadata"></video>
+    <div class="celebration-glow" aria-hidden="true">✦ ✨ ✦</div>
+    <div class="celebration-pages" aria-hidden="true">
+      <img src="games/letter-garden/assets/page1-letters.png" alt="">
+      <img src="games/reading-bridges/assets/page2_reading.jpg" alt="">
+      <img src="games/word-cleanup/assets/page3_words.jpg" alt="">
+    </div>
+    <img class="celebration-bunny" src="games/reading-bridges/assets/bunny-happy-tight.png" alt="">
+    <p>All three pages found!</p>
+    <button id="skipCelebration" class="story-skip" type="button">Skip ›</button>
+  </section>
 </main>
+<script src="shared/audio.js" data-root="./" data-track="title"></script>
 <script src="library.js"></script>
 </body>
 </html>

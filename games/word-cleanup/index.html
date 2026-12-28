@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
   <title>Bunny First English — Word Clean-Up</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../../shared/loader.css" />
 </head>
 <body>
   <main class="game" id="game" aria-label="Word Clean-Up game">
@@ -59,10 +60,11 @@
         <p id="completeMessage">You found all 5 words.</p>
         <div id="finalTrophy" class="final-trophy"><img id="finalTrophyImg" src="assets/trophy-bronze.png" alt="Carrot trophy"><strong id="finalTrophyName">Bronze Carrot Trophy</strong></div>
         <div class="final-score"><img src="assets/carrot.png" alt=""><strong><span id="finalCarrots">0</span> / <span id="finalMax">5</span></strong></div>
-        <button id="nextBtn" class="blue-btn" type="button">NEXT LOCATION</button>
+        <div class="cleanup-actions"><button id="againBtn" class="blue-btn cleanup-secondary hidden" type="button">PLAY AGAIN</button><button id="nextBtn" class="blue-btn" type="button">NEXT LOCATION</button></div>
       </div>
     </div>
   </main>
-  <script src="game.js"></script>
+  <script src="../../shared/audio.js" data-root="../../" data-track="cleanup"></script>
+  <script src="../../shared/loader.js" data-game="cleanup"></script>
 </body>
 </html>

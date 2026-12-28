@@ -138,9 +138,16 @@
   function showWord(){
     if(wordIndex>=order.length)return;
     els.targetWord.textContent=currentWord();
+    resizeTargetWord();
     els.targetWord.classList.remove('pop');void els.targetWord.offsetWidth;els.targetWord.classList.add('pop');
     firstTry=true;locked=false;
   }
+  function resizeTargetWord(){
+    const width = els.targetWord.clientWidth;
+    const letters = Math.max(1, els.targetWord.textContent.length);
+    if(width) els.targetWord.style.fontSize = `${Math.max(14, Math.min(100, width * .23, width * .76 / (letters * .62)))}px`;
+  }
+  window.addEventListener('resize', resizeTargetWord);
   function animateCursor(){els.broomCursor.classList.remove('sweep');void els.broomCursor.offsetWidth;els.broomCursor.classList.add('sweep')}
 
   function buildObjects(){
@@ -227,6 +234,7 @@
       els.finalCarrots.textContent=carrots;
       els.finalMax.textContent=(locationIndex+1)*5;
       els.nextBtn.textContent=finalLocation?'GAMES':'NEXT LOCATION';
+      $('againBtn').classList.toggle('hidden', !finalLocation);
       if(els.page3Preview) els.page3Preview.classList.toggle('show', finalLocation);
       els.completeModal.querySelector('.complete-card')?.classList.toggle('final-reward', finalLocation);
       if(els.finalTrophy) els.finalTrophy.classList.toggle('show', finalLocation);
@@ -266,6 +274,7 @@
   els.helpBtn.addEventListener('click',()=>els.helpModal.classList.remove('hidden'));
   els.closeHelp.addEventListener('click',()=>els.helpModal.classList.add('hidden'));
   els.startBtn.addEventListener('click',()=>els.helpModal.classList.add('hidden'));
+  $('againBtn').addEventListener('click', resetWholeGame);
   els.nextBtn.addEventListener('click',()=>{
     if(locationIndex<LOCATIONS.length-1) loadLocation(locationIndex+1,{keepCarrots:true});
     else window.location.href='../../index.html';

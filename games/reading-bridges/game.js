@@ -203,6 +203,7 @@
   function playHammer() { noiseBurst(.11, .44, 800); tone(125, .16, 'triangle', .28); tone(78, .18, 'sine', .16, .018); }
 
   function stopCurrentAudio() {
+    window.BunnyMusic?.duck(false);
     clearTimeout(scheduleAutoplay.t);
     if (currentAudio) {
       currentAudio.pause();
@@ -219,8 +220,8 @@
     const cfg = LEVELS[level];
     currentAudio = new Audio(`${cfg.audioDir}/${roundQuestions[index]}.wav`);
     currentAudio.volume = 1;
-    currentAudio.onplay = () => { pendingAutoplay = false; els.promptBtn.classList.add('speaking'); };
-    const stop = () => els.promptBtn.classList.remove('speaking');
+    currentAudio.onplay = () => { pendingAutoplay = false; window.BunnyMusic?.duck(true); els.promptBtn.classList.add('speaking'); };
+    const stop = () => { window.BunnyMusic?.duck(false); els.promptBtn.classList.remove('speaking'); };
     currentAudio.onended = stop; currentAudio.onerror = stop; currentAudio.onpause = stop;
     const p = currentAudio.play();
     if (p?.catch) p.catch(() => { pendingAutoplay = true; stop(); });

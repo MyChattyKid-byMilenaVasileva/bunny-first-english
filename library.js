@@ -6,6 +6,34 @@
 
   const intro = $('introScreen');
   const shell = $('libraryShell');
+  const story = $('storyOverlay'), video = $('storyVideo'), storyPlay = $('storyPlay');
+  function showStory(){
+    story.classList.remove('hidden'); storyPlay.hidden = true;
+    window.BunnyMusic?.suspend(true);
+    video.pause(); video.muted = false; try { video.currentTime = 0; } catch (_) {}
+    const attempt = video.play();
+    if (attempt?.catch) attempt.catch(() => {
+      video.muted = true;
+      const mutedAttempt = video.play();
+      if (mutedAttempt?.catch) mutedAttempt.catch(endStory);
+      storyPlay.hidden = false;
+    });
+  }
+  function endStory(){
+    video.pause(); story.classList.add('hidden');
+    set('bfe_introVideoSeen','true'); window.BunnyMusic?.suspend(false);
+  }
+  storyPlay.addEventListener('click', () => {
+    storyPlay.hidden = true;
+    video.muted = false;
+    video.play().catch(() => { storyPlay.hidden = false; });
+  });
+  $('storySkip').addEventListener('click', endStory);
+  $('replayStory').addEventListener('click', showStory);
+  $('bookReplay').addEventListener('click', showStory);
+  video.addEventListener('ended', endStory);
+  video.addEventListener('error', endStory);
+  if (!get('bfe_introVideoSeen') && location.hash !== '#library') showStory();
   function enterLibrary(){ set('bfe_startedStory','true'); intro.classList.add('hidden'); shell.classList.remove('hidden'); refresh(); }
   if(get('bfe_startedStory') === 'true' || location.hash === '#library'){ intro.classList.add('hidden'); shell.classList.remove('hidden'); }
   $('introStart').addEventListener('click', enterLibrary);
@@ -28,8 +56,27 @@
     $(`best${n}`).textContent=`Best: ${best} / ${max}`;
     box.classList.remove('hidden');
   }
+  let missionPending = false;
+  let celebrationTimer;
+  function finishCelebration(){
+    clearTimeout(celebrationTimer);
+    $('celebrationVideo').pause();
+    $('celebration').classList.add('hidden');
+    $('missionModal').classList.remove('hidden');
+    $('missionModal').classList.add('celebrating');
+    setTimeout(() => $('missionModal').classList.remove('celebrating'), 4500);
+  }
+  $('skipCelebration').addEventListener('click', finishCelebration);
   function maybeShowMission(page1,page2,page3){
-    if(page1&&page2&&page3&&get('bfe_missionCelebrated')!=='true') $('missionModal').classList.remove('hidden');
+    if(page1&&page2&&page3&&get('bfe_missionCelebrated')!=='true'&&!missionPending){
+      missionPending = true;
+      $('celebration').classList.remove('hidden');
+      const clip = $('celebrationVideo');
+      clip.onended = finishCelebration;
+      clip.onerror = finishCelebration;
+      clip.play().catch(finishCelebration);
+      celebrationTimer = setTimeout(finishCelebration, 8000);
+    }
   }
   function refresh(){
     const all = teacherUnlocked();
@@ -39,9 +86,16 @@
     const game2 = all || page1 || get('bfe_game2Unlocked') === 'true';
     const game3 = all || page2 || get('bfe_game3Unlocked') === 'true';
     $('card2').classList.toggle('locked', !game2); $('card3').classList.toggle('locked', !game3);
+    [['card2',game2],['card3',game3]].forEach(([id,unlocked]) => {
+      const link = $(id).querySelector('.play-btn');
+      link.setAttribute('aria-disabled', String(!unlocked));
+      link.tabIndex = unlocked ? 0 : -1;
+      link.onclick = unlocked ? null : e => e.preventDefault();
+    });
     $('card2').querySelector('.lock-badge').style.display = game2 ? 'none' : '';
     $('card3').querySelector('.lock-badge').style.display = game3 ? 'none' : '';
     $('page1Slot').classList.toggle('found', page1); $('page2Slot').classList.toggle('found', page2); $('page3Slot').classList.toggle('found', page3);
+    [page1,page2,page3].forEach((found,i) => { const slot=$(`page${i+1}Slot`); slot.disabled=!found; slot.setAttribute('aria-label',found ? `View page ${i+1} and best result` : `Page ${i+1} not found yet`); });
     $('pageCount').textContent = `${[page1,page2,page3].filter(Boolean).length} / 3`;
     setAchievement(1,page1,Number(get('bfe_letterGardenBest')||0),26,get('bfe_letterGardenTrophy'),'games/letter-garden/assets');
     setAchievement(2,page2,Number(get('bfe_readingBridgesBest')||0),18,get('bfe_readingBridgesTrophy'),'games/reading-bridges/assets');
@@ -49,6 +103,24 @@
     maybeShowMission(page1,page2,page3);
   }
   $('settingsBtn').onclick=()=>$('settingsPanel').classList.toggle('hidden');
+  const pageInfo = [
+    {name:'Letter Garden',page:'games/letter-garden/assets/page1-letters.png',base:'games/letter-garden/assets',key:'bfe_letterGarden',max:26},
+    {name:'Reading Bridges',page:'games/reading-bridges/assets/page2_reading.jpg',base:'games/reading-bridges/assets',key:'bfe_readingBridges',max:18},
+    {name:'Word Clean-Up',page:'games/word-cleanup/assets/page3_words.jpg',base:'games/word-cleanup/assets',key:'bfe_wordCleanup',max:15}
+  ];
+  pageInfo.forEach((info,i) => $(`page${i+1}Slot`).addEventListener('click', () => {
+    const raw = get(info.key+'Best'), best = raw === null ? null : Number(raw);
+    const trophy = get(info.key+'Trophy') || (best === null ? null : trophyFromScore(i+1,best));
+    $('detailPageImage').src=info.page; $('detailPageImage').alt=`Page ${i+1}: ${info.name}`;
+    $('pageDetailTitle').textContent=`Page ${i+1} Found!`; $('detailGameName').textContent=info.name;
+    $('detailTrophy').hidden = !trophy; $('detailTrophy').src = trophy ? `${info.base}/trophy-${trophy}.png` : '';
+    $('detailTrophyName').textContent = trophy ? `${trophyLabel(trophy)} Trophy` : '';
+    $('detailScore').textContent = best === null ? 'Best score unavailable' : `🥕 ${best} / ${info.max}`;
+    $('pageDetail').classList.remove('hidden'); $('closePageDetail').focus();
+  }));
+  $('closePageDetail').addEventListener('click', () => $('pageDetail').classList.add('hidden'));
+  $('pageDetail').addEventListener('click', e => { if(e.target === $('pageDetail')) $('pageDetail').classList.add('hidden'); });
+  document.addEventListener('keydown', e => { if(e.key==='Escape') $('pageDetail').classList.add('hidden'); });
   $('closeSettings').onclick=()=>$('settingsPanel').classList.add('hidden');
   $('unlockAll').onclick=()=>{set('bfe_teacherUnlockAll','true');refresh();$('settingsPanel').classList.add('hidden')};
   $('resetProgress').onclick=()=>{

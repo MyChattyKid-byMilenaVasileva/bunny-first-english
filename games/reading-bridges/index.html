@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <title>Reading Bridges — Bunny First English</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../../shared/loader.css" />
 </head>
 <body>
   <main id="game" class="game level-1" aria-label="Reading Bridges">
@@ -103,8 +104,8 @@
           <div class="grand-score"><img src="assets/reward-carrot.png" alt="" /><strong id="grandCarrots">0 / 18</strong></div>
           <p class="unlock-line">Game 3 unlocked!</p>
           <div class="final-actions">
-            <button id="successGamesBtn" class="blue-btn" type="button">GAMES</button>
             <button id="successPlayAgainBtn" class="blue-btn secondary-btn" type="button">PLAY AGAIN</button>
+            <button id="successGamesBtn" class="blue-btn" type="button">GAMES</button>
           </div>
         </div>
       </div>
@@ -120,6 +121,7 @@
       </div>
     </section>
   </main>
-  <script src="game.js"></script>
+  <script src="../../shared/audio.js" data-root="../../" data-track="bridges"></script>
+  <script src="../../shared/loader.js" data-game="bridges"></script>
 </body>
 </html>
