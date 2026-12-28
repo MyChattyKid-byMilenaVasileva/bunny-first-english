@@ -6,6 +6,17 @@
   const source = 'assets/video/intro.mp4';
   let ready = false, preparing = null, objectUrl = null, requestNumber = 0;
 
+  function alignPlayButton() {
+    if (!video.videoWidth || !video.videoHeight) return;
+    const box = video.getBoundingClientRect();
+    const scale = Math.min(box.width / video.videoWidth, box.height / video.videoHeight);
+    const width = video.videoWidth * scale, height = video.videoHeight * scale;
+    play.style.left = `${box.left + (box.width - width) / 2 + width * .46}px`;
+    play.style.top = `${box.top + (box.height - height) / 2 + height * .54}px`;
+  }
+  window.addEventListener('resize', alignPlayButton);
+  video.addEventListener('loadedmetadata', alignPlayButton);
+
   function progress(received, total) {
     if (total > 0) {
       const percent = Math.min(100, Math.floor(received * 100 / total));
@@ -83,6 +94,7 @@
       if (token !== requestNumber || story.classList.contains('hidden')) return;
       if (error?.name === 'NotAllowedError') {
         loading.hidden = true;
+        alignPlayButton();
         play.hidden = false;
       } else showError();
     });
