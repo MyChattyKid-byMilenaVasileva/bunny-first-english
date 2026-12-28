@@ -9,8 +9,17 @@
 </head>
 <body>
 <section id="storyOverlay" class="story-overlay hidden" aria-label="Bunny's story">
-  <video id="storyVideo" playsinline preload="metadata" src="assets/video/intro.mp4"></video>
-  <button id="storyPlay" class="story-play" type="button" hidden>🔊 Sound on</button>
+  <video id="storyVideo" playsinline preload="auto"></video>
+  <div id="storyLoading" class="story-loading" role="status" aria-live="polite">
+    <div class="story-loading-card">
+      <div class="story-loading-icon" aria-hidden="true">📖 ✨</div>
+      <h2>Getting Bunny's story ready…</h2>
+      <p id="storyLoadingText">Loading the adventure</p>
+      <div id="storyLoadingTrack" class="story-loading-track indeterminate" role="progressbar" aria-label="Loading Bunny's story"><span id="storyLoadingFill"></span></div>
+      <button id="storyRetry" class="story-retry" type="button" hidden>Try again</button>
+    </div>
+  </div>
+  <button id="storyPlay" class="story-play" type="button" hidden>▶ Watch with sound</button>
   <button id="storySkip" class="story-skip" type="button">Skip ›</button>
 </section>
 <section id="introScreen" class="intro-screen" aria-label="The Lost Pages intro">
@@ -119,6 +128,7 @@
   </section>
 </main>
 <script src="shared/audio.js" data-root="./" data-track="title"></script>
+<script src="shared/story.js"></script>
 <script src="library.js"></script>
 </body>
 </html>

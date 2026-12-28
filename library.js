@@ -18,34 +18,6 @@
   intro.querySelector('img').addEventListener('load',alignIntroControls);
   window.addEventListener('resize',alignIntroControls);
   alignIntroControls();
-  const story = $('storyOverlay'), video = $('storyVideo'), storyPlay = $('storyPlay');
-  function showStory(){
-    story.classList.remove('hidden'); storyPlay.hidden = true;
-    window.BunnyMusic?.suspend(true);
-    video.pause(); video.muted = false; try { video.currentTime = 0; } catch (_) {}
-    const attempt = video.play();
-    if (attempt?.catch) attempt.catch(() => {
-      video.muted = true;
-      const mutedAttempt = video.play();
-      if (mutedAttempt?.catch) mutedAttempt.catch(endStory);
-      storyPlay.hidden = false;
-    });
-  }
-  function endStory(){
-    video.pause(); story.classList.add('hidden');
-    set('bfe_introVideoSeen','true'); window.BunnyMusic?.suspend(false);
-  }
-  storyPlay.addEventListener('click', () => {
-    storyPlay.hidden = true;
-    video.muted = false;
-    video.play().catch(() => { storyPlay.hidden = false; });
-  });
-  $('storySkip').addEventListener('click', endStory);
-  $('replayStory').addEventListener('click', showStory);
-  $('bookReplay').addEventListener('click', showStory);
-  video.addEventListener('ended', endStory);
-  video.addEventListener('error', endStory);
-  if (!get('bfe_introVideoSeen') && location.hash !== '#library') showStory();
   function enterLibrary(){ set('bfe_startedStory','true'); intro.classList.add('hidden'); shell.classList.remove('hidden'); refresh(); }
   if(get('bfe_startedStory') === 'true' || location.hash === '#library'){ intro.classList.add('hidden'); shell.classList.remove('hidden'); }
   $('introStart').addEventListener('click', enterLibrary);
@@ -143,4 +115,3 @@
   window.addEventListener('pageshow',refresh);
   refresh();
 })();
-
