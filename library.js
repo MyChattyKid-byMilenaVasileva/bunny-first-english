@@ -6,6 +6,18 @@
 
   const intro = $('introScreen');
   const shell = $('libraryShell');
+  function alignIntroControls(){
+    const img = intro.querySelector('img');
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    const w=window.innerWidth, h=window.innerHeight;
+    const scale=window.innerWidth<=700 ? Math.min(w/img.naturalWidth,h/img.naturalHeight) : Math.max(w/img.naturalWidth,h/img.naturalHeight);
+    const iw=img.naturalWidth*scale, ih=img.naturalHeight*scale, x=(w-iw)/2, y=(h-ih)/2;
+    const place=(id,left,top,width,height) => {const e=$(id); Object.assign(e.style,{left:`${x+iw*left}px`,top:`${y+ih*top}px`,width:`${iw*width}px`,height:`${ih*height}px`});};
+    place('introStart',.55,.63,.32,.34); place('bookReplay',.36,.16,.40,.43);
+  }
+  intro.querySelector('img').addEventListener('load',alignIntroControls);
+  window.addEventListener('resize',alignIntroControls);
+  alignIntroControls();
   const story = $('storyOverlay'), video = $('storyVideo'), storyPlay = $('storyPlay');
   function showStory(){
     story.classList.remove('hidden'); storyPlay.hidden = true;
@@ -131,3 +143,4 @@
   window.addEventListener('pageshow',refresh);
   refresh();
 })();
+
