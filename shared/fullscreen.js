@@ -5,7 +5,7 @@
     if (isEmbedded) {
       try {
         if (location.protocol === 'file:' || window.parent.location.origin === location.origin) {
-          window.parent.postMessage({type:'bfe-return-to-games'}, location.origin === 'null' ? '*' : location.origin);
+          window.parent.postMessage({type:'bfe-return-to-games'}, location.protocol === 'file:' ? '*' : location.origin);
           return;
         }
       } catch (_) {}
@@ -44,3 +44,4 @@
   document.addEventListener('webkitfullscreenchange', update);
   update();
 })();
+
